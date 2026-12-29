@@ -1,6 +1,6 @@
 # hAI.ELIOSync
 
-[![Build](https://github.com/jbkunama1/hAI.ELIOSync/actions/workflows/build.yml/badge.svg)](https://github.com/jbkunama1/hAI.ELIOSync/actions/workflows/build.yml) ![GHCR](https://img.shields.io/badge/ghcr.io-hai.eliosync-blue?logo=docker) ![Port](https://img.shields.io/badge/Port-8111-green) ![Netz](https://img.shields.io/badge/Netz-highfishNetwork-orange) ![Upstream](https://img.shields.io/badge/Upstream-localtonet%2Felio-lightgrey?logo=github)
+[![Build](https://github.com/jbkunama1/hAI.ELIOSync/actions/workflows/build.yml/badge.svg)](https://github.com/jbkunama1/hAI.ELIOSync/actions/workflows/build.yml) ![GHCR](https://img.shields.io/badge/ghcr.io-hai.eliosync-blue?logo=docker) ![Port](https://img.shields.io/badge/Port-8111-green) ![Netz](https://img.shields.io/badge/Netz-highfishNetwork-orange) ![Upstream](https://img.shields.io/badge/Upstream-localtonet%2Felio-lightgrey?logo=github) ![Arch](https://img.shields.io/badge/arch-amd64%20%7C%20arm64-informational)
 
 🔄 Täglicher Upstream-Check · 🩺 Healthcheck `/healthz` · 🔒 nur verschlüsselte Daten
 

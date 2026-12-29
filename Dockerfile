@@ -1,14 +1,15 @@
 # Baut den Elio-Sync-Server aus dem Upstream-Repo localtonet/elio.
 ARG ELIO_REF=main
-FROM alpine/git AS src
+FROM --platform=$BUILDPLATFORM alpine/git AS src
 ARG ELIO_REF
 RUN git clone --depth 1 --branch ${ELIO_REF} https://github.com/localtonet/elio /elio
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ARG TARGETARCH
 WORKDIR /src
 COPY --from=src /elio/Directory.Build.props /elio/Directory.Packages.props ./
 COPY --from=src /elio/server/Elio.SyncServer/ server/Elio.SyncServer/
-RUN dotnet publish server/Elio.SyncServer/Elio.SyncServer.csproj -c Release -o /app
+RUN dotnet publish server/Elio.SyncServer/Elio.SyncServer.csproj -c Release -a $TARGETARCH --self-contained false -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 ARG ELIO_SHA=unknown
