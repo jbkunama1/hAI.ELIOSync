@@ -1,4 +1,4 @@
-# Portainer-Stack für portainer10. Alle Werte als Umgebungsvariablen in Portainer setzen.
+# Portainer-Stack. Alle Werte als Umgebungsvariablen in Portainer setzen.
 services:
   eliosync:
     image: ghcr.io/jbkunama1/hai.eliosync:latest

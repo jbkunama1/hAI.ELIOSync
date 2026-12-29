@@ -4,7 +4,7 @@
 
 🔄 Täglicher Upstream-Check · 🩺 Healthcheck `/healthz` · 🔒 nur verschlüsselte Daten
 
-Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#running-your-own-sync-server), als GHCR-Image für Portainer auf portainer10.
+Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#running-your-own-sync-server), als GHCR-Image für Portainer.
 
 ## Ablauf
 
@@ -12,7 +12,7 @@ Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#
 - Täglich um 03:17 UTC prüft der Workflow, ob es auf `localtonet/elio` einen neuen Commit gibt. Nur dann baut er neu und merkt sich den Stand in `.upstream-sha`.
 - Manuell: Actions → „Build und Upstream-Check“ → Run workflow (mit „Immer bauen“ erzwingt man den Build).
 
-## Deploy auf portainer10
+## Deploy in Portainer
 
 1. Datenordner anlegen, der Container läuft als Benutzer `app` (UID 1654):
    ```bash
@@ -21,7 +21,7 @@ Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#
 2. Netzwerk `highfishNetwork` muss existieren (`docker network create highfishNetwork`).
 3. Portainer → Stacks → Add stack → Repository oder Web-Editor mit `docker-compose.yml`.
 4. Umgebungsvariablen aus `stack.env.example` eintragen. Pflicht ist nur `SYNC_PUBLIC_URL`.
-5. Deploy. Erreichbar unter `http://<portainer10>:8111`, Health: `/healthz`.
+5. Deploy. Erreichbar unter `http://<host>:8111`, Health: `/healthz`.
 
 ## Umgebungsvariablen
 
