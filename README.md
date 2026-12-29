@@ -37,7 +37,7 @@ Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#
 
 ### 🛠️ Fehler: `SQLite Error 14: unable to open database file`
 
-Der Container (Benutzer `app`, UID 1654) darf nicht in `/opt/hai-eliosync/data` schreiben. Der Init-Container `hai-eliosync-init` setzt die Rechte bei jedem Start automatisch. Bei älteren Stacks hilft einmalig:
+Der Container (Benutzer `app`, UID 1654) darf nicht in `/opt/hai-eliosync/data` schreiben. Das Image startet kurz als root, setzt die Rechte auf `/data` bei jedem Start selbst und startet den Server dann als `app`. Bei älteren Stacks hilft einmalig:
 
 ```bash
 chown -R 1654:1654 /opt/hai-eliosync/data

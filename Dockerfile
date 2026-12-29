@@ -19,9 +19,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf 
 WORKDIR /app
 COPY --from=build /app .
 ENV Urls=http://+:8080 Sync__Database=/data/sync.db
-RUN mkdir /data && chown app:app /data
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod 755 /usr/local/bin/entrypoint.sh && mkdir /data && chown app:app /data
 VOLUME /data
-USER app
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD curl -fsS http://localhost:8080/healthz || exit 1
-ENTRYPOINT ["dotnet", "Elio.SyncServer.dll"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

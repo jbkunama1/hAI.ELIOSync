@@ -1,21 +1,9 @@
 # Portainer-Stack. Alle Werte als Umgebungsvariablen in Portainer setzen.
 services:
-  eliosync-init:
-    image: busybox:latest
-    container_name: hai-eliosync-init
-    command: ["sh", "-c", "mkdir -p /data && chown -R 1654:1654 /data && chmod 750 /data"]
-    volumes:
-      - /opt/hai-eliosync/data:/data
-    restart: "no"
-    network_mode: none
-
   eliosync:
     image: ghcr.io/jbkunama1/hai.eliosync:latest
     container_name: hai-eliosync
     restart: unless-stopped
-    depends_on:
-      eliosync-init:
-        condition: service_completed_successfully
     ports:
       - "${HOST_PORT:-8111}:8080"
     volumes:
