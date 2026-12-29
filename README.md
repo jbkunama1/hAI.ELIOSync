@@ -31,7 +31,7 @@ Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#
 4. **Compose einfügen:** Web editor → Inhalt von `docker-compose.yml` hineinkopieren.
 5. **Variablen setzen:** Environment variables → Advanced mode → Inhalt von `stack.env.example` einfügen und mindestens `SYNC_PUBLIC_URL` anpassen.
 6. **Deploy:** Deploy the stack klicken.
-7. **Prüfen:** Unter Containers muss `hai-eliosync` nach etwa 20 Sekunden `healthy` zeigen. Test: `curl http://<host>:8111/healthz` liefert `"ok"`.
+7. **Prüfen:** Unter Containers muss `hai-eliosync` nach etwa 30 Sekunden `healthy` zeigen. Test: `curl http://<host>:8111/healthz` liefert `"ok"`.
 8. **Elio verbinden:** In Elio → Sync die Adresse aus `SYNC_PUBLIC_URL` eintragen.
 9. **Update:** Nach einem neuen Build Stack öffnen → Update the stack → Re-pull image and redeploy.
 
@@ -57,6 +57,8 @@ chown -R 1654:1654 /opt/hai-eliosync/data
 | `SYNC_ACCOUNTS_WITHOUT_SIGNIN`, `SYNC_NEW_ACCOUNTS_PER_DAY` | Sync-Codes ohne Konto |
 | `SYNC_SHARE_*` | Geteilte Terminals (WebSocket `/v1/share/...`) |
 | `SYNC_MCP_*` | Relay für KI-Werkzeuge (WebSocket `/v1/mcp/host`, POST `/mcp/...`) |
+| `LOG_LEVEL` | Allgemeines Log-Level, Standard `Information` |
+| `LOG_LEVEL_ASPNETCORE` | Log-Level für Anfragen wie `/healthz`, Standard `Warning` |
 
 ## Reverse Proxy
 

@@ -9,6 +9,8 @@ services:
     volumes:
       - /opt/hai-eliosync/data:/data
     environment:
+      Logging__LogLevel__Default: ${LOG_LEVEL:-Information}
+      Logging__LogLevel__Microsoft.AspNetCore: ${LOG_LEVEL_ASPNETCORE:-Warning}
       Sync__PublicUrl: ${SYNC_PUBLIC_URL:?SYNC_PUBLIC_URL fehlt}
       Sync__Localtonet: ${SYNC_LOCALTONET-https://localtonet.com}
       Sync__StaticTokens: ${SYNC_STATIC_TOKENS:-}
@@ -29,9 +31,10 @@ services:
       Sync__McpBytesPerMinute: ${SYNC_MCP_BYTES_PER_MINUTE:-16777216}
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8080/healthz"]
-      interval: 30s
+      interval: 5m
       timeout: 5s
-      start_period: 20s
+      start_period: 30s
+      start_interval: 5s
       retries: 3
     networks:
       - highfishNetwork
