@@ -1,5 +1,9 @@
 # hAI.ELIOSync
 
+[![Build](https://github.com/jbkunama1/hAI.ELIOSync/actions/workflows/build.yml/badge.svg)](https://github.com/jbkunama1/hAI.ELIOSync/actions/workflows/build.yml) ![GHCR](https://img.shields.io/badge/ghcr.io-hai.eliosync-blue?logo=docker) ![Port](https://img.shields.io/badge/Port-8111-green) ![Netz](https://img.shields.io/badge/Netz-highfishNetwork-orange) ![Upstream](https://img.shields.io/badge/Upstream-localtonet%2Felio-lightgrey?logo=github)
+
+🔄 Täglicher Upstream-Check · 🩺 Healthcheck `/healthz` · 🔒 nur verschlüsselte Daten
+
 Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#running-your-own-sync-server), als GHCR-Image für Portainer auf portainer10.
 
 ## Ablauf
