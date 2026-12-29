@@ -23,6 +23,18 @@ Eigener Sync-Server für das Terminal [Elio](https://github.com/localtonet/elio#
 4. Umgebungsvariablen aus `stack.env.example` eintragen. Pflicht ist nur `SYNC_PUBLIC_URL`.
 5. Deploy. Erreichbar unter `http://<host>:8111`, Health: `/healthz`.
 
+### ⚡ Kurzfassung in Portainer
+
+1. **Registry:** Settings → Registries → Add registry → GitHub (ghcr.io), Benutzer und Token mit `read:packages` eintragen. Entfällt, wenn das Paket öffentlich ist.
+2. **Host vorbereiten:** `mkdir -p /opt/hai-eliosync/data && chown 1654:1654 /opt/hai-eliosync/data` und, falls nötig, `docker network create highfishNetwork`.
+3. **Stack anlegen:** Stacks → Add stack → Name `hai-eliosync`.
+4. **Compose einfügen:** Web editor → Inhalt von `docker-compose.yml` hineinkopieren.
+5. **Variablen setzen:** Environment variables → Advanced mode → Inhalt von `stack.env.example` einfügen und mindestens `SYNC_PUBLIC_URL` anpassen.
+6. **Deploy:** Deploy the stack klicken.
+7. **Prüfen:** Unter Containers muss `hai-eliosync` nach etwa 20 Sekunden `healthy` zeigen. Test: `curl http://<host>:8111/healthz` liefert `"ok"`.
+8. **Elio verbinden:** In Elio → Sync die Adresse aus `SYNC_PUBLIC_URL` eintragen.
+9. **Update:** Nach einem neuen Build Stack öffnen → Update the stack → Re-pull image and redeploy.
+
 ## Umgebungsvariablen
 
 | Variable | Bedeutung |
