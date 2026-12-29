@@ -55,20 +55,33 @@ Der Server speichert nur verschlüsselte Daten. Das Passwort und der Schlüssel 
 
 ## Umgebungsvariablen
 
-| Variable | Bedeutung |
-|---|---|
-| `SYNC_PUBLIC_URL` | Pflicht. Öffentliche HTTPS-Adresse, die die Clients nutzen |
-| `HOST_PORT` | Port auf dem Host, Standard 8111 |
-| `SYNC_LOCALTONET` | Prüfstelle für Localtonet-Anmeldung; leer = aus |
-| `SYNC_STATIC_TOKENS` | `token=konto;token2=konto2` für Betrieb ohne Localtonet (Geheimnis, nur in Portainer) |
-| `SYNC_BEHIND_PROXY` | `true`, wenn ein Reverse Proxy davor sitzt |
-| `SYNC_TRUSTED_PROXIES` | IP/Netz des Proxys, z. B. `172.16.0.0/12` |
-| `SYNC_MAX_BYTES`, `SYNC_MAX_VAULTS`, `SYNC_VAULT_IDLE_DAYS` | Speichergrenzen |
-| `SYNC_ACCOUNTS_WITHOUT_SIGNIN`, `SYNC_NEW_ACCOUNTS_PER_DAY` | Sync-Codes ohne Konto |
-| `SYNC_SHARE_*` | Geteilte Terminals (WebSocket `/v1/share/...`) |
-| `SYNC_MCP_*` | Relay für KI-Werkzeuge (WebSocket `/v1/mcp/host`, POST `/mcp/...`) |
-| `LOG_LEVEL` | Allgemeines Log-Level, Standard `Information` |
-| `LOG_LEVEL_ASPNETCORE` | Log-Level für Anfragen wie `/healthz`, Standard `Warning` |
+Alle Werte werden in Portainer als Umgebungsvariablen gesetzt. Ist eine Variable leer oder fehlt sie, gilt der Standardwert. Werte ohne Anführungszeichen eintragen.
+
+| Variable | Standardwert | Im Container | Bedeutung |
+|---|---|---|---|
+| `SYNC_PUBLIC_URL` | – (Pflicht) | `Sync__PublicUrl` | Öffentliche HTTPS-Adresse, die Elio nutzt. Localtonet-Nachweise gelten nur für genau diese Adresse |
+| `HOST_PORT` | `8111` | – | Port auf dem Host, im Container immer 8080 |
+| `SYNC_LOCALTONET` | `https://localtonet.com` | `Sync__Localtonet` | Prüfstelle für Localtonet-Anmeldung. Leer = Localtonet-Anmeldung aus |
+| `SYNC_STATIC_TOKENS` | leer | `Sync__StaticTokens` | Feste Zugänge `token=konto;token2=konto2`. Geheimnis, nur in Portainer eintragen |
+| `SYNC_MAX_BYTES` | `4194304` (4 MB) | `Sync__MaxBytes` | Speicher pro Konto |
+| `SYNC_MAX_VAULTS` | `100000` | `Sync__MaxVaults` | Höchstzahl gespeicherter Datenspeicher insgesamt |
+| `SYNC_VAULT_IDLE_DAYS` | `0` | `Sync__VaultIdleDays` | Ungenutzte Speicher nach so vielen Tagen löschen. `0` = nie |
+| `SYNC_BEHIND_PROXY` | `true` | `Sync__BehindProxy` | `true`, wenn ein Reverse Proxy oder Tunnel `X-Forwarded-For` mitschickt |
+| `SYNC_TRUSTED_PROXIES` | leer | `Sync__TrustedProxies` | Adressen oder Netze des Proxys, mit Komma getrennt, z. B. `172.18.0.0/16`. Leer = jedem wird geglaubt |
+| `SYNC_ACCOUNTS_WITHOUT_SIGNIN` | `true` | `Sync__AccountsWithoutSignIn` | Sync-Codes ohne Konto erlauben. `false` führt bei Sync-Codes zu Fehler 401 |
+| `SYNC_NEW_ACCOUNTS_PER_DAY` | `10` | `Sync__NewAccountsPerDay` | Neue Speicher pro Adresse und Tag per Sync-Code |
+| `SYNC_SHARE_RELAY` | `true` | `Sync__ShareRelay` | Geteilte Terminals weiterleiten (WebSocket `/v1/share/...`) |
+| `SYNC_SHARE_WITHOUT_ACCOUNT` | `true` | `Sync__ShareWithoutAccount` | Terminals auch ohne Konto teilen |
+| `SYNC_SHARE_ROOMS_PER_ACCOUNT` | `4` | `Sync__ShareRoomsPerAccount` | Gleichzeitig geteilte Terminals pro Konto |
+| `SYNC_SHARE_VIEWERS_PER_ROOM` | `16` | `Sync__ShareViewersPerRoom` | Zuschauer pro geteiltem Terminal |
+| `SYNC_MCP_RELAY` | `true` | `Sync__McpRelay` | KI-Werkzeuge weiterleiten (WebSocket `/v1/mcp/host`, POST `/mcp/...`) |
+| `SYNC_MCP_DEVICES_PER_ADDRESS` | `16` | `Sync__McpDevicesPerAddress` | Geräte pro Adresse für KI-Werkzeuge |
+| `SYNC_MCP_REQUESTS_PER_MINUTE` | `120` | `Sync__McpRequestsPerMinute` | Anfragen pro Gerät und Minute |
+| `SYNC_MCP_BYTES_PER_MINUTE` | `16777216` (16 MB) | `Sync__McpBytesPerMinute` | Datenmenge pro Gerät und Minute |
+| `LOG_LEVEL` | `Information` | `Logging__LogLevel__Default` | Allgemeines Log-Level |
+| `LOG_LEVEL_ASPNETCORE` | `Warning` | `Logging__LogLevel__Microsoft.AspNetCore` | Log-Level für Anfragen wie `/healthz`. `Information` zur Fehlersuche |
+
+Fest im Image: `Sync__Database=/data/sync.db` und `Urls=http://+:8080`.
 
 ## Reverse Proxy
 
