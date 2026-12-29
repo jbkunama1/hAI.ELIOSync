@@ -1,0 +1,41 @@
+# Portainer-Stack für portainer10. Alle Werte als Umgebungsvariablen in Portainer setzen.
+services:
+  eliosync:
+    image: ghcr.io/jbkunama1/hai.eliosync:latest
+    container_name: hai-eliosync
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8111}:8080"
+    volumes:
+      - /opt/hai-eliosync/data:/data
+    environment:
+      Sync__PublicUrl: ${SYNC_PUBLIC_URL:?SYNC_PUBLIC_URL fehlt}
+      Sync__Localtonet: ${SYNC_LOCALTONET-https://localtonet.com}
+      Sync__StaticTokens: ${SYNC_STATIC_TOKENS:-}
+      Sync__MaxBytes: ${SYNC_MAX_BYTES:-4194304}
+      Sync__MaxVaults: ${SYNC_MAX_VAULTS:-100000}
+      Sync__VaultIdleDays: ${SYNC_VAULT_IDLE_DAYS:-0}
+      Sync__BehindProxy: ${SYNC_BEHIND_PROXY:-true}
+      Sync__TrustedProxies: ${SYNC_TRUSTED_PROXIES:-}
+      Sync__AccountsWithoutSignIn: ${SYNC_ACCOUNTS_WITHOUT_SIGNIN:-true}
+      Sync__NewAccountsPerDay: ${SYNC_NEW_ACCOUNTS_PER_DAY:-10}
+      Sync__ShareRelay: ${SYNC_SHARE_RELAY:-true}
+      Sync__ShareWithoutAccount: ${SYNC_SHARE_WITHOUT_ACCOUNT:-true}
+      Sync__ShareRoomsPerAccount: ${SYNC_SHARE_ROOMS_PER_ACCOUNT:-4}
+      Sync__ShareViewersPerRoom: ${SYNC_SHARE_VIEWERS_PER_ROOM:-16}
+      Sync__McpRelay: ${SYNC_MCP_RELAY:-true}
+      Sync__McpDevicesPerAddress: ${SYNC_MCP_DEVICES_PER_ADDRESS:-16}
+      Sync__McpRequestsPerMinute: ${SYNC_MCP_REQUESTS_PER_MINUTE:-120}
+      Sync__McpBytesPerMinute: ${SYNC_MCP_BYTES_PER_MINUTE:-16777216}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    networks:
+      - highfishNetwork
+
+networks:
+  highfishNetwork:
+    external: true
