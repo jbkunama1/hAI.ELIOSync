@@ -43,6 +43,16 @@ Der Container (Benutzer `app`, UID 1654) darf nicht in `/opt/hai-eliosync/data` 
 chown -R 1654:1654 /opt/hai-eliosync/data
 ```
 
+## 🖥️ Nutzung in Elio
+
+1. Elio öffnen → **Sync** (Seitenleiste oder Befehlspalette `Ctrl+Shift+P`).
+2. Als Server-Adresse den Wert aus `SYNC_PUBLIC_URL` eintragen.
+3. Erstes Gerät: **This is my first device** → Passwort mit mindestens 10 Zeichen wählen. Den Recovery-Key sicher aufbewahren, er wird nur einmal angezeigt.
+4. Weitere Geräte: **I already sync on another device** → Sync-Code vom ersten Gerät (**Add another device**) eingeben.
+5. Optional: Mit Localtonet anmelden, dann entfällt der Sync-Code.
+
+Der Server speichert nur verschlüsselte Daten. Das Passwort und der Schlüssel verlassen die Geräte nicht.
+
 ## Umgebungsvariablen
 
 | Variable | Bedeutung |
